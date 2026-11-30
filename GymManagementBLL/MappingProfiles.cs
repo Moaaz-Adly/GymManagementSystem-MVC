@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using GymManagementBLL.BusinessServices.Implementation;
+using GymManagementBLL.View_Models.BookingVms;
 using GymManagementBLL.View_Models.MembershipsVms;
 using GymManagementBLL.ViewModels.MemberViewModels;
 using GymManagementBLL.ViewModels.PlanViewModels;
@@ -19,6 +20,11 @@ namespace GymManagementBLL
     {
         public MappingProfiles()
         {
+            CreateMap<MemberSession, MemberForSessionViewModel>()
+                .ForMember(dest => dest.MemberName, opt => opt.MapFrom(src => src.Member.Name))
+                .ForMember(dest => dest.BookingDate, opt => opt.MapFrom(src => src.CreatedAt.ToString()));
+
+            CreateMap<CreateBookingViewModel, MemberSession>();
             CreateMap<MemberShip, MembershipViewModel>()
                .ForMember(dest => dest.MemberName, memberOptions: opt => opt.MapFrom(src => src.Member.Name))
                .ForMember(dest => dest.PlanName, memberOptions: opt => opt.MapFrom(src => src.Plan.Name))

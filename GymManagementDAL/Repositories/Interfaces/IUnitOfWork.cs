@@ -10,7 +10,8 @@ namespace GymManagementDAL.Repositories.Interfaces
     public interface IUnitOfWork
     {
         public ISessionRepository SessionRepository { get; } 
-        public IMembershipRepository MembershipRepository { get; } 
+        public IMembershipRepository MembershipRepository { get; }
+        IBookingRepository BookingRepository { get; }
 
         IGenaricRepository<TEntity> GetRepository<TEntity>() where TEntity : BaseEntity , new()  ;
 

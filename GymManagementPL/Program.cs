@@ -30,6 +30,7 @@ namespace GymManagementPL
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             builder.Services.AddScoped<ISessionRepository, SessionRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IBookingRepository, BookingRepository>();
             builder.Services.AddAutoMapper(x => x.AddProfile(new MappingProfiles()));
             builder.Services.AddScoped<IAnaliticService, AnaliticService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
@@ -37,6 +38,7 @@ namespace GymManagementPL
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<ISessionService, SessionServices>();
             builder.Services.AddScoped<IMemberShipService , MemberShipService>();
+            builder.Services.AddScoped<IBookingService , BookingService>();
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
             builder.Services.AddScoped<IAccountService , AccountService>();
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>(config =>
