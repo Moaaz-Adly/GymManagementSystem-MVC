@@ -158,7 +158,7 @@ namespace GymManagementBLL.Services.Classes
         {
             // Get Members who already booked this session
             var bookingRepo = _unitOfWork.BookingRepository;
-            var bookedMemberIds = bookingRepo.GetAll(s => s.Id == id)
+            var bookedMemberIds = bookingRepo.GetAll(s => s.SessionId == id)
                                                       .Select(s => s.MemberId)
                                                       .ToList();
 
